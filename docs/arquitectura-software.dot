@@ -1,0 +1,29 @@
+digraph Software {
+ graph [rankdir=TB,bgcolor="#f3f8f7",pad=.35,nodesep=.45,ranksep=.45,fontname="DejaVu Sans",label="HIDROSENSE  |  ARQUITECTURA DEL SOFTWARE\nOrganización lógica y responsabilidades",labelloc=t,fontsize=19,fontcolor="#153c40"]
+ node [shape=box,style="rounded,filled",fillcolor="white",color="#a8cbc2",fontname="DejaVu Sans",fontsize=11,margin=".18,.12",fontcolor="#18363c"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#517b7d",fontcolor="#365d60",arrowsize=.75]
+ sensor [label="Cliente ESP32\nJSON"]
+ ui [label="PRESENTACIÓN  ·  frontend/\nindex.html · style.css · app.js\nVisualizar, seleccionar y consultar"]
+ {rank=same;sensor;ui;}
+ subgraph cluster_backend {
+ label="BACKEND MODULAR POR CAPAS   ·   backend/app/";fontname="DejaVu Sans";fontsize=12;fontcolor="#365d60";color="#b7d4ce";style=rounded
+ ctrl [label="CONTROLADOR  ·  main.py\nEndpoints HTTP y respuestas",fillcolor="#d9f1ea"]
+ schema [label="VALIDACIÓN  ·  schemas.py\nTipos y restricciones Pydantic",fillcolor="#e8f5dc"]
+ service [label="SERVICIO  ·  service.py\nRegistrar, consultar, calcular alertas y tendencias\nCoordinar persistencia e invalidación",fillcolor="#d9f1ea"]
+ mongoRepo [label="REPOSITORIO  ·  repositories.py\nMongoRepository\nInserciones, historial, promedio horario"]
+ redisRepo [label="REPOSITORIO  ·  repositories.py\nRedisCache\nObtener, almacenar, eliminar"]
+ ctrl -> schema [label="Valida cuerpo POST"]
+ ctrl -> service [label="Delega operación"]
+ schema -> service [style=dashed,label="Modelo validado"]
+ service -> mongoRepo [label="Acceso documental"]
+ service -> redisRepo [label="Cache-aside"]
+ {rank=same; mongoRepo; redisRepo;}
+ }
+ sensor -> ctrl [label="POST"]
+ ui -> ctrl [label="GET JSON"]
+ mongo [label="MongoDB\nPersistencia",fillcolor="#e8f5dc"]
+ redis [label="Redis\nCaché",fillcolor="#ffebe6"]
+ mongoRepo -> mongo [label="PyMongo"]
+ redisRepo -> redis [label="redis-py"]
+ {rank=same;mongo;redis;}
+}

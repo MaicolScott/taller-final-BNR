@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HidroSense | Taller 5 IoT</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="head-inner">
+      <div class="brand"><div class="logo" aria-hidden="true">H</div><div><strong>HidroSense</strong><small>LABORATORIO IoT · TALLER 5</small></div></div>
+      <div id="connection" class="status" role="status"><span class="dot"></span>Conectando…</div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">MONITOREO AMBIENTAL</p><h1>Estado del entorno</h1><p class="muted">Mediciones del ESP32 en tiempo real.</p></div>
+      <label class="device">Dispositivo<select id="device"><option value="esp32_1">esp32_1 (esperando datos)</option></select></label>
+    </section>
+    <div id="notice" class="notice" role="status">Esperando la primera medición. Envía datos desde el ESP32 o inicia el simulador.</div>
+    <section class="metrics" aria-label="Mediciones actuales">
+      <article class="metric"><div class="metric-label"><span class="mini warm">°C</span>Temperatura</div><div class="reading"><span id="temperature">—</span><small> °C</small></div><p id="trend" class="muted">Sin medición anterior</p></article>
+      <article class="metric"><div class="metric-label"><span class="mini cool">%</span>Humedad</div><div class="reading"><span id="humidity">—</span><small> %</small></div><div class="track"><div id="humidityBar" class="fill aqua"></div></div></article>
+      <article class="metric water"><div><div class="metric-label"><span class="mini blue">H₂O</span>Nivel de agua</div><div class="reading"><span id="water">—</span><small> %</small></div><p id="waterText" class="muted">Sin medición</p></div><div class="tank" aria-label="Nivel de agua del estanque"><div id="tankFill" class="tank-fill"></div><i></i><i></i><i></i></div></article>
+    </section>
+    <section class="main-grid">
+      <article class="panel chart-panel"><div class="panel-head"><div><h2>Temperatura reciente</h2><p class="muted">Últimas 10 mediciones · °C</p></div><span class="pill">En vivo</span></div><svg id="chart" viewBox="0 0 600 230" role="img" aria-label="Gráfico de temperatura de últimas mediciones"></svg></article>
+      <article class="panel"><div class="panel-head"><div><h2>Alertas</h2><p class="muted">Umbrales de monitoreo</p></div></div><div id="alerts" class="alert-group"><p class="muted">Sin datos para evaluar.</p></div><div class="rule"><span>Temperatura alta</span><b>&gt; 35 °C</b></div><div class="rule"><span>Nivel bajo</span><b>≤ 25 %</b></div></article>
+    </section>
+    <section class="main-grid lower">
+      <article class="panel"><div class="panel-head"><div><h2>Historial de mediciones</h2><p class="muted">Últimos 10 registros en MongoDB</p></div></div><div class="table-wrap"><table><thead><tr><th>Hora local</th><th>Temp.</th><th>Humedad</th><th>Agua</th></tr></thead><tbody id="history"></tbody></table></div></article>
+      <article class="panel"><div class="panel-head"><div><h2>Promedios por hora</h2><p class="muted">Últimas 24 horas</p></div></div><div class="table-wrap hourly-wrap"><table><thead><tr><th>Hora local</th><th>Temp.</th><th>Humedad</th><th>N</th></tr></thead><tbody id="hourly"></tbody></table></div></article>
+    </section>
+    <footer><div><span class="dot small"></span> Consulta automática cada 2 s · ESP32 cada 10 s</div><div id="meta">Fuente: — · Última lectura: —</div><a href="/docs" target="_blank" rel="noopener">Documentación API ↗</a></footer>
+  </main>
+</body>
+</html>

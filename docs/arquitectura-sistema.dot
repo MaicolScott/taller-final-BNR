@@ -1,0 +1,28 @@
+digraph Sistema {
+ graph [rankdir=TB, bgcolor="#f3f8f7", pad=.35, nodesep=.4, ranksep=.55, fontname="DejaVu Sans", label="HIDROSENSE  |  ARQUITECTURA DEL SISTEMA\nDespliegue y comunicación de los componentes", labelloc=t, fontsize=19, fontcolor="#153c40"]
+ node [shape=box, style="rounded,filled", color="#a8cbc2", fillcolor="white", fontname="DejaVu Sans", fontsize=11, margin=".17,.13", fontcolor="#18363c"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#517b7d", fontcolor="#365d60", arrowsize=.75]
+ esp [label="ESP32 / emisor del profesor\nJSON cada 10 s"]
+ browser [label="Navegador\nPolling cada 2 s"]
+ {rank=same; esp; browser;}
+ cf [label="Cloudflare Quick Tunnel\nURL pública HTTPS",fillcolor="#fff2d7",color="#e3c27f"]
+ esp -> cf [label="POST /sensor-data"]
+ browser -> cf [label="GET / y /api/*"]
+ subgraph cluster_pc {
+ label="PC WINDOWS   ·   Docker Desktop / WSL 2"; color="#b7d4ce"; style="rounded"; fontname="DejaVu Sans"; fontsize=12; fontcolor="#365d60"
+ tunnel [label="cloudflared\nProceso en Windows"]
+ subgraph cluster_docker {
+ label="RED INTERNA DE DOCKER COMPOSE";color="#c6d9d6";style="rounded,dashed";fontname="DejaVu Sans";fontsize=11
+ web [label="FRONTEND · Nginx\nHTML / CSS / JS + proxy\nHost 127.0.0.1:8080 → contenedor :80",fillcolor="#d9f1ea"]
+ api [label="BACKEND · FastAPI\nValidación y lógica\nPuerto interno :8000",fillcolor="#d9f1ea"]
+ mongo [label="MongoDB :27017\nHistorial + agregaciones\nVolumen mongo_data",fillcolor="#e8f5dc"]
+ redis [label="Redis :6379\nCaché por dispositivo\nTTL 20 segundos",fillcolor="#ffebe6"]
+ web -> api [label="Proxy HTTP"];
+ api -> mongo [label="Insertar / consultar",dir=both]
+ api -> redis [label="GET / SET / DEL",dir=both]
+ {rank=same; mongo; redis;}
+ }
+ tunnel -> web [label="HTTP localhost:8080"]
+ }
+ cf -> tunnel [label="Túnel saliente cifrado",dir=both]
+}
