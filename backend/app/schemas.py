@@ -12,4 +12,6 @@ class SensorData(BaseModel):
     @field_validator("temperatura", "humedad")
     @classmethod
     def dos_decimales(cls, valor):
-        return round(valor, 2)
+        if valor != round(valor, 2):
+            raise ValueError("Se admiten hasta dos decimales")
+        return valor
