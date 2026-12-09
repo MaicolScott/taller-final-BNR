@@ -156,15 +156,15 @@ Si el panel ya está consultando, ambas pueden indicar redis: eso es normal. Par
 Con Docker y el panel funcionando, abre una terminal NUEVA:
 
 ```powershell
-cloudflared tunnel --url http://127.0.0.1:8080
+cloudflared tunnel --url http://127.0.0.1:8000
 ```
 
-Si descargaste un ejecutable manual: `& "C:\ruta\cloudflared.exe" tunnel --url http://127.0.0.1:8080`.
+Si descargaste un ejecutable manual: `& "C:\ruta\cloudflared.exe" tunnel --url http://127.0.0.1:8000`.
 
 Cloudflare imprimirá una URL HTTPS temporal, por ejemplo `https://nombre-aleatorio.trycloudflare.com`. No copies ese ejemplo; usa tu URL real.
 
 Entrega al profesor:
-- Panel: https://TU-URL.trycloudflare.com/
+- Panel del presentador: http://localhost:8080
 - Ingreso: https://TU-URL.trycloudflare.com/sensor-data (método POST)
 - Swagger: https://TU-URL.trycloudflare.com/docs
 - Cuerpo JSON exacto de la consigna (los valores son números, no comillas).
@@ -206,13 +206,13 @@ Consulta [docs/DEFENSA.md](docs/DEFENSA.md), [arquitectura del sistema](docs/arq
 | Problema | Qué revisar |
 |---|---|
 | Docker daemon no responde | Abre Docker Desktop. Espera motor activo; revisa docker info. |
-| Puerto 8080 ocupado | Cambia únicamente el puerto del host en compose.yaml a 8081 y sustituye 8080 en los comandos y URL del túnel. |
+| Puerto 8080 ocupado | Cambia únicamente el puerto del host en compose.yaml a 8081 y sustituye 8080 en la dirección del panel. |
 | Backend unhealthy | docker compose logs backend mongo redis |
 | Panel vacío | Envía una medición desde Swagger o simulador, revisa el dispositivo seleccionado. |
 | 422 | JSON con campos exactos, números sin comillas y nivelAgua entero de 0 a 4. |
 | 503 | Revisa disponibilidad de MongoDB y registros del backend. |
 | Redis caído | API recupera datos desde MongoDB; al reiniciar Redis, el caché se reconstruye. |
-| Tunnel 502 | Verifica primero http://127.0.0.1:8080 y que Docker esté levantado. |
+| Tunnel 502 | Verifica primero http://127.0.0.1:8000/api/health y que Docker esté levantado. |
 | Cloudflared no reconocido | Reabre terminal o usa ruta completa al EXE. |
 | Cambié código, no se refleja | docker compose up -d --build --wait |
 | Orca no encuentra compose.yaml | Selecciona la carpeta raíz extraída, no el home ni backend/ únicamente. |

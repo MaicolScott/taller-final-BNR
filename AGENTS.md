@@ -8,7 +8,7 @@ Trabajamos en el Taller 5 de Conexión IoT, para Javier Dinamarca y su grupo. Es
 - MongoDB guarda todos los registros con fecha de recepción UTC, colección taller_iot.mediciones, índice por dispositivo y fecha.
 - Redis es una base clave-valor real usada como caché del panel por 20s; cada POST invalida la clave respectiva. MongoDB es fuente de verdad.
 - Polling cada 2 segundos, histórico de 10, promedios horarios últimas 24h, tendencias, alertas y señal perdida.
-- Frontend nginx reenvía /sensor-data y /api/ al backend; no renombrar /sensor-data. Un puerto local 8080; luego Quick Tunnel temporal.
+- Frontend nginx reenvía /sensor-data y /api/ al backend; no renombrar /sensor-data. Panel local 8080 y backend 8000 en loopback para el túnel temporal.
 - Las dos bases no se publican en Internet. No introducir autenticación obligatoria para el ESP32 sin confirmar con el profesor. No subir secretos ni borrar historial.
 
 ## Workflow

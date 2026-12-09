@@ -24,7 +24,7 @@ Base: taller_iot. Colección: mediciones. Cada documento representa una medició
 |---|---|---|
 | _id | ObjectId | Identifica un documento, generado automáticamente |
 | deviceId | string | Identificador del ESP32 |
-| temperatura | double | Grados Celsius, redondeo a 2 decimales |
+| temperatura | double | Grados Celsius, hasta 2 decimales |
 | humedad | double | Porcentaje 0 a 100, 2 decimales |
 | nivelAgua | int | 0 a 4; se multiplica por 25 para obtener porcentaje |
 | fecha | BSON Date UTC | Fecha y hora en que el servidor recibió el dato |
@@ -70,7 +70,7 @@ No mostramos cifras de rendimiento medidas sin hacer un benchmark. Podemos demos
 
 ![Sistema](arquitectura-sistema.png)
 
-Se refiere a qué componentes, dispositivos, redes y contenedores existen y cómo se comunican: ESP32 y navegador externos → URL HTTPS temporal Cloudflare → cloudflared en el PC → Nginx frontend por puerto 8080 → FastAPI por red interna puerto 8000 → MongoDB 27017 y Redis 6379. Solo el puerto 8080 está publicado en localhost; las bases se quedan internas. El navegador consulta el mismo dominio: Nginx sirve HTML/CSS/JS y reenvía API, no hay que configurar CORS para este despliegue.
+El ESP32 envía HTTPS por Cloudflare a FastAPI en 127.0.0.1:8000. El navegador abre Nginx en localhost:8080 y Nginx reenvía la API por la red Docker. MongoDB y Redis solo tienen puertos internos.
 
 ## Arquitectura del software (organización lógica)
 
